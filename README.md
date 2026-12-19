@@ -20,6 +20,7 @@ Requirements:
 * libcurl
 * jemalloc (not strictly required but recommended for reduced long-term memory use)
 * autoconf (for building jemalloc)
+* patch (for building libzmq, unless the system's libzmq is used)
 
 Other dependencies will be used from the system if found, but if not found will be compiled and
 built statically from bundled versions:
@@ -30,7 +31,7 @@ built statically from bundled versions:
 * sqlite >= 3.35.5
 
 You can, however, instruct the build to download and build static versions of all of these
-dependencies (other than autoconf) as part of the build by adding the `-DBUILD_STATIC_DEPS=ON`
+dependencies (other than autoconf and patch) as part of the build by adding the `-DBUILD_STATIC_DEPS=ON`
 option to the `cmake` command below.  (This will, however, result in a slower build and larger,
 slower binary, as is typical for static builds).
 
