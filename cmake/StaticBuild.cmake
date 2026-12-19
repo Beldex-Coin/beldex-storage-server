@@ -233,8 +233,12 @@ build_external(sodium)
 add_static_target(sodium sodium_external libsodium.a)
 
 
+# libzmq 4.3.5 can abort with "Assertion failed: !_io_error (src/stream_engine_base.cpp:310)" when
+# ROUTER_HANDOVER replaces the engine of a peer that reconnects with the same routing id. This
+# applies the source changes of libzmq pull request 4959, which no libzmq release has yet.
+set(zmq_patch PATCH_COMMAND patch -p1 --batch --fuzz=0 -i ${PROJECT_SOURCE_DIR}/utils/build_scripts/libzmq-heartbeat-io-error.patch)
 if(CMAKE_CROSSCOMPILING AND ARCH_TRIPLET MATCHES mingw)
-  set(zmq_patch PATCH_COMMAND patch -p1 -i ${PROJECT_SOURCE_DIR}/utils/build_scripts/libzmq-mingw-closesocket.patch)
+  list(APPEND zmq_patch COMMAND patch -p1 -i ${PROJECT_SOURCE_DIR}/utils/build_scripts/libzmq-mingw-closesocket.patch)
 endif()
 
 set(zmq_cross_host "${cross_host}")
